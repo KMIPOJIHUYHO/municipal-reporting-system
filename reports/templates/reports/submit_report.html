@@ -1,0 +1,112 @@
+{% extends "reports/base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-7">
+
+    <!-- Back Button -->
+    <a href="/" class="btn btn-outline-secondary mb-3">← Back to Home</a>
+
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+
+        <!-- Page Heading -->
+        <h3 class="card-title fw-bold mb-1">Report an Issue</h3>
+        <p class="text-muted mb-4">
+          Fill in as much as you can. Only <strong>Issue Type</strong>
+          and <strong>Location</strong> are required.
+        </p>
+
+        <!-- The Form -->
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <!-- SECTION 1: About the Issue -->
+          <div class="mb-4">
+            <h6 class="text-uppercase text-muted fw-bold mb-3"
+                style="font-size:0.75rem; letter-spacing:1px;">
+              About the Issue
+            </h6>
+
+            <!-- Issue Type Field -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">
+                {{ form.category.label }}
+              </label>
+              {{ form.category }}
+              {% if form.category.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.category.errors }}
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- Location Field -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">
+                {{ form.location.label }}
+              </label>
+              {{ form.location }}
+              {% if form.location.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.location.errors }}
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- Description Field -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">
+                {{ form.description.label }}
+              </label>
+              {{ form.description }}
+            </div>
+
+            <!-- Photo Field -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">
+                {{ form.photo.label }}
+              </label>
+              {{ form.photo }}
+            </div>
+
+          </div>
+
+          <!-- Divider -->
+          <hr class="my-4">
+
+          <!-- SECTION 2: Contact Details -->
+          <div class="mb-4">
+            <h6 class="text-uppercase text-muted fw-bold mb-3"
+                style="font-size:0.75rem; letter-spacing:1px;">
+              Your Contact Details
+            </h6>
+
+            <!-- Phone Field -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">
+                {{ form.phone.label }}
+              </label>
+              {{ form.phone }}
+            </div>
+
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit"
+                  class="btn btn-primary w-100 py-2 fw-bold fs-5">
+            ✅ Submit Report
+          </button>
+
+          <p class="text-muted text-center small mt-2">
+            No account required. Your data is kept private.
+          </p>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

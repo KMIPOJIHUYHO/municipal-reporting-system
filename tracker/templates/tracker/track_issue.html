@@ -1,0 +1,119 @@
+{% extends "reports/base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+
+    <!-- Back Button -->
+    <a href="/" class="btn btn-outline-secondary mb-3">← Back to Home</a>
+
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+
+        <!-- Success Heading -->
+        <div class="text-center mb-4">
+          <div style="font-size: 3rem;">✅</div>
+          <h3 class="fw-bold mt-2">Report Submitted Successfully!</h3>
+          <p class="text-muted">
+            Save your reference number below to check updates later.
+          </p>
+        </div>
+
+        <!-- Reference Number Banner -->
+        <div class="alert text-center fw-bold fs-5"
+             style="background: #e8f0fe; border: 2px solid #1a3a6e; color: #1a3a6e;">
+          Reference Number: {{ issue.reference }}
+        </div>
+
+        <!-- Issue Details Table -->
+        <h5 class="fw-bold mt-4 mb-3">Issue Details</h5>
+        <table class="table table-bordered">
+          <tr>
+            <th style="width:35%; background:#f8f9fa;">Issue Type</th>
+            <td>{{ issue.get_category_display }}</td>
+          </tr>
+          <tr>
+            <th style="background:#f8f9fa;">Location</th>
+            <td>{{ issue.location }}</td>
+          </tr>
+          {% if issue.description %}
+          <tr>
+            <th style="background:#f8f9fa;">Description</th>
+            <td>{{ issue.description }}</td>
+          </tr>
+          {% endif %}
+          <tr>
+            <th style="background:#f8f9fa;">Submitted</th>
+            <td>{{ issue.submitted_at|date:"d M Y" }}
+                at {{ issue.submitted_at|time:"H:i" }}</td>
+          </tr>
+          <tr>
+            <th style="background:#f8f9fa;">Current Status</th>
+            <td>
+              <span class="badge-{{ issue.status }} fw-bold">
+                {{ issue.get_status_display }}
+              </span>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Progress Tracker -->
+        <h5 class="fw-bold mt-4 mb-3">Progress Tracker</h5>
+        <div class="d-flex align-items-center mt-3 mb-4">
+
+          {% for step in steps %}
+
+          <!-- Step Circle -->
+          <div class="tracker-step
+            {% if forloop.counter0 < current_index %}done
+            {% elif forloop.counter0 == current_index %}active
+            {% endif %}">
+            <div class="circle">
+              {% if forloop.counter0 < current_index %}
+                ✓
+              {% else %}
+                {{ forloop.counter }}
+              {% endif %}
+            </div>
+            <div class="small mt-2" style="font-size:0.75rem;">
+              {% if step == 'pending' %}Pending
+              {% elif step == 'acknowledged' %}Acknowledged
+              {% elif step == 'in_progress' %}In Progress
+              {% elif step == 'resolved' %}Resolved
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Line between steps -->
+          {% if not forloop.last %}
+          <div class="tracker-line
+            {% if forloop.counter0 < current_index %}done{% endif %}">
+          </div>
+          {% endif %}
+
+          {% endfor %}
+
+        </div>
+
+        <!-- What happens next message -->
+        <div class="alert alert-info mt-3">
+          <strong>What happens next?</strong><br>
+          Your report has been received. The municipality will acknowledge
+          it, assign a technician, and update the status. You can return
+          to this page anytime using your reference number.
+        </div>
+
+        <!-- Report Another Issue Button -->
+        <div class="text-center mt-4">
+          <a href="/" class="btn btn-primary px-5 py-2 fw-bold">
+            + Report Another Issue
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
